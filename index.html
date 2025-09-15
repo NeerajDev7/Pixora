@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pinterest-like Gallery</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic&family=Bitcount+Grid+Double:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1>Pixora</h1>
+        <div class="controls">
+            <button id="show-all">All Images</button>
+            <button id="show-liked">Liked Images</button>
+            <button id="show-saved">Saved Images</button>
+        </div>
+    </header>
+
+    <main id="gallery-container">
+        <!-- Images will be loaded here by JavaScript -->
+    </main>
+
+    <div id="modal" class="modal">
+        <span class="close-button">&times;</span>
+        <img class="modal-content" id="modal-image">
+        <div class="modal-controls">
+            <button id="prev-button">&leftarrow;</button>
+            <button id="like-button"><span class="icon-heart"></span> Like</button> <!-- Added span for icon -->
+            <button id="save-button"><span class="icon-save"></span> Save</button> <!-- Added span for icon -->
+            <button id="next-button">&rightarrow;</button>
+        </div>
+    </div>
+
+    <div id="save-popover" popover>
+        Image saved!
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

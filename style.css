@@ -1,0 +1,250 @@
+body {
+    font-family: sans-serif;
+    margin: 0;
+    background-color: #F6EFD2
+        /* Light beige for background */
+}
+
+header {
+    background-color: #E2DDB4;
+    /* Lighter beige for header */
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    color: #000000;
+    /* Black for header text */
+}
+
+h1 {
+    font-family: "Bitcount Grid Double", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    color: #000000;
+    /* Black for the main title */
+    font-size: 40px;
+}
+
+.controls button {
+    background-color: #E43636;
+    /* Red for primary buttons */
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 0 5px;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.controls button:hover {
+    background-color: #b32a2a;
+    /* Darker red on hover */
+}
+
+.controls button.active {
+    background-color: #000000;
+    /* Black for active button */
+}
+
+
+#gallery-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+.gallery-item {
+    background-color: #F6EFD2;
+    /* Lighter beige for gallery item background */
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    position: relative;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery-item:hover img {
+    opacity: 0.7;
+}
+
+.gallery-item:hover .overlay {
+    opacity: 1;
+}
+
+.gallery-item .overlay button {
+    background-color: rgba(255, 255, 255, 0.8);
+    /* White with transparency for overlay buttons */
+    color: #000000;
+    /* Black for overlay button text */
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.gallery-item .overlay button:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* Specific styling for liked state on thumbnail buttons */
+.gallery-item .overlay .like-btn.liked {
+    background-color: #E43636;
+    /* Red for liked state */
+    color: white;
+}
+
+.gallery-item .overlay .like-btn.liked .icon-heart::before {
+    color: white;
+}
+
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    display: block;
+    max-width: 80%;
+    max-height: 70%;
+    object-fit: contain;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: #bbb;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.modal-controls button {
+    background-color: #E43636;
+    /* Red for modal control buttons */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.modal-controls button:hover {
+    background-color: #b32a2a;
+    /* Darker red on hover */
+}
+
+/* Example of a "liked" state for the button in the modal */
+#like-button.liked {
+    background-color: #E43636;
+    /* Red for liked state */
+}
+
+#like-button.liked .icon-heart::before {
+    color: white;
+}
+
+/* Popover Styling */
+#save-popover {
+    background-color: #000000;
+    /* Black for popover background */
+    color: #F6EFD2;
+    /* Lighter beige for popover text */
+    padding: 15px 15px;
+    border-radius: 5px;
+    font-size: 24px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Icon styles for Font Awesome */
+.icon-heart::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f004";
+    color: #fff;
+    /* Default icon color (white) */
+}
+
+.icon-save::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    content: "\f0c7";
+    color: #fff;
+    /* Default icon color (white) */
+}
+
+/* Adjust icon color for overlay buttons */
+.gallery-item .overlay .icon-heart::before,
+.gallery-item .overlay .icon-save::before {
+    color: #000000;
+    /* Black for icons on light overlay buttons */
+}
